@@ -60,7 +60,7 @@ export default function Privacidad() {
         </h1>
         {/* TODO: fecha real al publicar — Paso 8 */}
         <p className="font-sans text-sm text-[var(--color-corteza)]">
-          Última actualización: noviembre de 2026
+          Última actualización: diciembre de 2026
         </p>
       </header>
 
@@ -115,7 +115,9 @@ export default function Privacidad() {
           Para evitar envíos automáticos, el formulario usa Cloudflare
           Turnstile, que verifica en segundo plano que quien envía es una
           persona. Para ello, Cloudflare puede procesar datos técnicos de tu
-          navegador y conexión, como tu dirección IP. Más información en el{" "}
+          navegador y conexión, como tu dirección IP, el tipo de navegador y la
+          huella de la conexión segura (TLS). Cloudflare también puede usar
+          estos datos para mejorar su detección de bots. Más información en el{" "}
           <a
             href="https://www.cloudflare.com/turnstile-privacy-policy/"
             target="_blank"

@@ -8,7 +8,6 @@ Sitio web de Puepu Bienestar (Gloria Jofré Cabello), desarrollado por Cauce Dig
 - Tailwind CSS v4
 - Resend (envío del formulario de contacto)
 - Cloudflare Turnstile (protección antispam del formulario)
-- Instagram API con inicio de sesión de Instagram (feed del inicio)
 - Vercel (cuenta Cauce Digital)
 
 ## Desarrollo local
@@ -32,13 +31,15 @@ npm run dev                  # http://localhost:3000
 
 La lista completa está en `.env.example`. Nunca commitear `.env.local`.
 
-## Feed de Instagram
+## Sección de Instagram
 
-La sección «Sígueme en Instagram» del inicio muestra las últimas 6 publicaciones de @puepu_bienestar (`lib/instagram.ts` + `components/sections/InstagramFeed.tsx`) y se actualiza cada 12 h. Requiere `INSTAGRAM_ACCESS_TOKEN` (solo servidor; Production en Vercel, opcional en Preview). Sin token, o si la API falla, se muestra la galería estática de `lib/content/home.ts`.
+En v1.0 la sección «Sígueme en Instagram» del inicio es una grilla curada estática: `components/sections/InstagramFeed.tsx` muestra `homeContent.galeria` (`lib/content/home.ts`). Cada imagen puede llevar un `href` opcional con el permalink de una publicación de @puepu_bienestar (sin parámetros utm/fqnt/avpt); sin `href`, enlaza al perfil. No hay llamadas a la API ni variables de entorno asociadas.
 
-### Renovación manual del token (cada ~50 días)
+`lib/instagram.ts` (feed vía API de Instagram con `INSTAGRAM_ACCESS_TOKEN`) queda dormido en el código para una mejora futura; requiere acceso de la clienta a su cuenta de Instagram.
 
-El token de larga duración vence a los 60 días. En cada mantención:
+### Renovación manual del token (aplica solo a la mejora futura)
+
+Solo corresponde si se reactiva el feed vía API. El token de larga duración vence a los 60 días. En cada mantención:
 
 1. Renovar el token vigente (debe tener más de 24 h y no estar vencido):
 

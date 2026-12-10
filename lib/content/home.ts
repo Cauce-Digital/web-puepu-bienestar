@@ -3,6 +3,10 @@ export type HomeImage = {
   alt: string;
 };
 
+// href opcional = permalink de una publicación de IG (sin parámetros
+// utm/fqnt/avpt); sin href, enlaza al perfil.
+export type GaleriaImage = HomeImage & { href?: string };
+
 export type HeroContent = {
   imagen: HomeImage;
   tagline: string;
@@ -25,7 +29,7 @@ export type HomeContent = {
   hero: HeroContent;
   quienSoy: QuienSoyContent;
   servicios: ServicioResumen[];
-  galeria: HomeImage[];
+  galeria: GaleriaImage[];
 };
 
 export const homeContent: HomeContent = {

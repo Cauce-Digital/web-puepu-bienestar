@@ -52,9 +52,13 @@ export default function PhotoGallery({
           );
 
           const href = imagen.href ?? enlace?.href;
-          const ariaLabel = imagen.href
-            ? `${imagen.alt} (se abre en una pestaña nueva)`
-            : enlace?.ariaLabel;
+          const esPublicacion =
+            imagen.href?.includes("/p/") || imagen.href?.includes("/reel/");
+          const ariaLabel = esPublicacion
+            ? `Ver publicación en Instagram: ${imagen.alt} (se abre en una pestaña nueva)`
+            : imagen.href
+              ? `${imagen.alt} (se abre en una pestaña nueva)`
+              : enlace?.ariaLabel;
 
           return href ? (
             <a

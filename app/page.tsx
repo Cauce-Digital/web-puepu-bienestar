@@ -8,10 +8,6 @@ import CallToAction from "@/components/sections/CallToAction";
 import { homeContent } from "@/lib/content/home";
 import { buildMetadata } from "@/lib/seo";
 
-// Regenera el inicio cada 12 h para refrescar el feed de Instagram (ISR).
-// Debe ser un número literal: Next.js no evalúa expresiones aquí.
-export const revalidate = 43200;
-
 export const metadata: Metadata = buildMetadata({
   title: {
     absolute:

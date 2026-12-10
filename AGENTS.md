@@ -220,8 +220,9 @@ puepu-bienestar/
     ├── layout.tsx                     ← layout raíz: fuentes, header, footer
     ├── globals.css                    ← tokens CSS, reset
     ├── page.tsx                       ← / (Inicio)
-    ├── icon.png                       ← favicon
-    ├── apple-icon.png                 ← ícono para iOS
+    ├── favicon.ico                    ← /favicon.ico, 16/32/48 px
+    ├── icon.jpg                       ← favicon
+    ├── apple-icon.jpg                 ← ícono para iOS
     ├── sitemap.ts                     ← genera /sitemap.xml
     ├── robots.ts                      ← genera /robots.txt
     │

@@ -25,7 +25,7 @@ export const productosContent: ProductosContent = {
     titulo: "Ungüentos Puepu",
     parrafos: [
       "Cada ungüento Puepu nace de la experiencia de Gloria como terapeuta en Medicina Tradicional China y de su práctica cotidiana con plantas medicinales. Las plantas son recolectadas y procesadas directamente por ella, desde su origen hasta el frasco.",
-      "Fueron pensados como un botiquín familiar, para tener siempre a mano, aunque también puedes adquirirlos por separado.",
+      "Fueron pensados como un botiquín familiar, para tener siempre a mano, aunque también puedes adquirirlos por separado. La disponibilidad de cada ungüento varía según la temporada.",
     ],
     imagen: {
       src: "/images/productos/productos-senital.jpg",

@@ -38,9 +38,9 @@ export const homeContent: HomeContent = {
       src: "/images/hero/selva-hero.jpg",
       alt: "Tronco caído cubierto de musgo verde intenso en el interior de la Selva Valdiviana, con dosel otoñal y hojarasca roja en el suelo.",
     },
-    tagline: "Pura energía pura",
+    tagline: "Turismo y servicios para el bienestar",
     bajada:
-      "Terapeuta en Medicina Tradicional China y guía del bosque valdiviano.",
+      "Terapeuta en Medicina Tradicional China y Guía del Bosque Valdiviano.",
   },
   quienSoy: {
     imagen: {
@@ -48,7 +48,7 @@ export const homeContent: HomeContent = {
       alt: "Vista hacia arriba de un tronco cubierto de musgo con una rama de flores blancas acampanuladas creciendo sobre él y el dosel del bosque iluminado al fondo.",
     },
     texto:
-      "Soy Gloria Jofré, terapeuta en Medicina Tradicional China y educadora ambiental. En mi búsqueda personal de bienestar llegué a la medicina china y a la potencia del bosque nativo de la Selva Valdiviana. Hoy acompaño a otras personas en ese mismo camino, con afecto, tiempo y respaldo profesional.",
+      "Soy Gloria Jofré, terapeuta en Medicina Tradicional China y educadora diferencial. En mi búsqueda personal de bienestar llegué a la medicina china y a la potencia del bosque nativo de la Selva Valdiviana. Hoy acompaño a otras personas en ese mismo camino, con afecto, tiempo y respaldo profesional.",
   },
   servicios: [
     {

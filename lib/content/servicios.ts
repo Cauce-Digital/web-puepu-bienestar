@@ -37,7 +37,7 @@ export const serviciosContent: Record<ServicioSlug, ServicioLanding> = {
     imagen: getImagenServicio("/servicios/medicina-tradicional-china"),
     queEs: [
       "Sesiones individuales bajo la línea de la Medicina Tradicional China, integrando sus diversas técnicas en un espacio acogedor, seguro y con respaldo profesional. Un enfoque integral, con afecto, empatía y el tiempo necesario para conocer, orientar y acompañar a cada paciente en su búsqueda de bienestar, equilibrio y salud.",
-      "Formación: 4 años en la Escuela Latinoamericana de Medicina Tradicional China, pasantía en China y especialización en Nutrición Oriental.",
+      "Formación: 4 años en la Escuela Latinoamericana de Medicina Tradicional China, pasantía en la Universidad de Medicina Tradicional China de Guangzhou y especialización en Nutrición Oriental.",
     ],
     paraQuien: [
       "Personas que buscan acompañamiento en sus procesos de bienestar, equilibrio y salud con un enfoque integral.",
@@ -45,7 +45,7 @@ export const serviciosContent: Record<ServicioSlug, ServicioLanding> = {
     comoFunciona: [
       "Sesiones individuales",
       "Terapeuta acreditada Minsal — Registro 642352",
-      "Duración y valores: consulta directamente",
+      "Duración: aprox. 1 hora (la primera sesión es más extensa por la entrevista inicial). Valores: consulta directamente",
     ],
   },
   "banos-de-bosque": {
@@ -63,7 +63,7 @@ export const serviciosContent: Record<ServicioSlug, ServicioLanding> = {
       "Personas con autonomía física, desde los 14 años. No requiere destrezas físicas, solo tiempo.",
     ],
     comoFunciona: [
-      "Actividad grupal de 4 a 20 participantes",
+      "Actividad grupal de 4 a 10 participantes",
       "Duración mínima: 2 horas",
       "Disponible también como actividad corporativa para equipos de trabajo",
     ],
@@ -104,6 +104,8 @@ export const serviciosContent: Record<ServicioSlug, ServicioLanding> = {
       "Establecimientos educacionales, para estudiantes de todos los niveles.",
     ],
     comoFunciona: [
+      "Duración aproximada: 4 horas",
+      "Actividad presencial",
       "Envía tus consultas y requerimientos a través del formulario y coordinamos la información necesaria.",
     ],
   },

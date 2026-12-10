@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Sobre mí y contacto: Gloria Jofré",
   description:
-    "Conoce a Gloria Jofré, terapeuta en Medicina Tradicional China y guía del bosque valdiviano, y escríbele para agendar tu sesión o resolver dudas.",
+    "Conoce a Gloria Jofré, terapeuta en Medicina Tradicional China y Guía del Bosque Valdiviano, y escríbele para agendar tu sesión o resolver dudas.",
   path: "/sobre-mi-y-contacto",
 });
 
@@ -81,9 +81,14 @@ export default function SobreMiYContactoPage() {
           <h2 className="font-display text-3xl text-[var(--color-musgo)] md:text-4xl">
             {enfoque.titulo}
           </h2>
-          <p className="max-w-[70ch] font-sans text-base text-[var(--color-musgo)] md:text-lg">
-            {enfoque.parrafo}
-          </p>
+          {enfoque.parrafos.map((parrafo) => (
+            <p
+              key={parrafo}
+              className="max-w-[70ch] font-sans text-base text-[var(--color-musgo)] md:text-lg"
+            >
+              {parrafo}
+            </p>
+          ))}
         </div>
       </section>
 

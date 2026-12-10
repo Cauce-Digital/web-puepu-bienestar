@@ -11,10 +11,10 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: {
     absolute:
-      "Puepu Bienestar | Medicina Tradicional China y Baños de Bosque en Valdivia",
+      "Puepu Bienestar | Turismo y bienestar en el Bosque Valdiviano",
   },
   description:
-    "Gloria Jofré, terapeuta en Medicina Tradicional China. Baños de bosque, caminatas medicinales y talleres en la Selva Valdiviana.",
+    "Turismo y servicios para el bienestar en Valdivia con Gloria Jofré: baños de bosque, caminatas medicinales, talleres y terapia en Medicina Tradicional China.",
   path: "/",
 });
 

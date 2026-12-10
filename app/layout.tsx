@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Puepu Bienestar | Medicina Tradicional China y Baños de Bosque en Valdivia",
+      "Puepu Bienestar | Turismo y bienestar en el Bosque Valdiviano",
     template: "%s | Puepu Bienestar",
   },
   description:
-    "Gloria Jofré, terapeuta en Medicina Tradicional China. Baños de bosque, caminatas medicinales y talleres en la Selva Valdiviana.",
+    "Turismo y servicios para el bienestar en Valdivia con Gloria Jofré: baños de bosque, caminatas medicinales, talleres y terapia en Medicina Tradicional China.",
   openGraph: OG_DEFAULTS,
 };
 

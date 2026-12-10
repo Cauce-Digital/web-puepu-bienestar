@@ -10,7 +10,7 @@ export type SobreMiContent = {
   acreditacion: string;
   enfoque: {
     titulo: string;
-    parrafo: string;
+    parrafos: string[];
   };
   contacto: {
     titulo: string;
@@ -35,15 +35,17 @@ export const sobreMiContent: SobreMiContent = {
   ],
   formacion: [
     "4 años de formación en la Escuela Latinoamericana de Medicina Tradicional China",
-    "Pasantía en China",
+    "Pasantía en la Universidad de Medicina Tradicional China de Guangzhou",
     "Especialización en Nutrición Oriental",
     "Educadora Diferencial y Educadora Ambiental",
   ],
   acreditacion: "Terapeuta acreditada Minsal — Registro 642352",
   enfoque: {
     titulo: "Mi enfoque",
-    parrafo:
+    parrafos: [
       "Trabajo con un enfoque integral. Acojo a cada persona con afecto, empatía y el tiempo necesario para conocerla, orientarla y acompañarla en su propio proceso de búsqueda de bienestar, equilibrio y salud.",
+      "De igual forma, guío actividades grupales en el Bosque Valdiviano, apoyándome en su energía para promover el bienestar y la armonía en contextos vacacionales, laborales, de salud y de descanso.",
+    ],
   },
   contacto: {
     titulo: "Escríbeme",

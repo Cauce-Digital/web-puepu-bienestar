@@ -13,7 +13,7 @@ export const OG_DEFAULTS = {
       url: "/puepu-opengraph.jpg",
       width: 1200,
       height: 630,
-      alt: "Puepu Bienestar: Medicina Tradicional China y bosque valdiviano en Valdivia",
+      alt: "Puepu Bienestar: turismo y servicios para el bienestar en el Bosque Valdiviano",
     },
   ],
 } satisfies NonNullable<Metadata["openGraph"]>;

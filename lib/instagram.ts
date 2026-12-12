@@ -33,8 +33,9 @@ const TIMEOUT_MS = 5000;
 const CAPTION_MAX_CHARS = 80;
 const ALT_PREFIX = "Publicación de Instagram de Puepu Bienestar";
 
-// Deben coincidir con images.remotePatterns de next.config.ts. Una URL fuera
-// de estos dominios haría fallar a <Image>, así que se descarta antes.
+// Al reactivar el feed, hay que volver a agregar estos hosts a
+// images.remotePatterns de next.config.ts (hoy no están). Una URL fuera de
+// estos dominios haría fallar a <Image>, así que se descarta antes.
 const ALLOWED_IMAGE_HOSTS = [".cdninstagram.com", ".fbcdn.net"];
 
 type RawChild = {

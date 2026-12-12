@@ -30,7 +30,9 @@ const MAX_LENGTHS = {
   mensaje: 2000,
 } as const;
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const HONEYPOT_FIELD = "codigo_ref";
+
+const EMAIL_REGEX =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const RESEND_TIMEOUT_MS = 5000;
 const TURNSTILE_TIMEOUT_MS = 5000;
@@ -216,6 +218,13 @@ export async function submitContact(
   _prevState: ContactFormResult,
   formData: FormData,
 ): Promise<ContactFormResult> {
+  // Honeypot: una persona nunca rellena este campo. Se responde como éxito
+  // para que el bot no note el rechazo; no se valida ni se envía nada.
+  if (String(formData.get(HONEYPOT_FIELD) ?? "").trim() !== "") {
+    console.warn("honeypot activado");
+    return { success: true };
+  }
+
   const validation = validate(formData);
   if (!validation.ok) {
     return fail("validacion", validation.fieldErrors);

@@ -54,7 +54,6 @@ export default function Privacidad() {
         <h1 className="font-display text-4xl text-[var(--color-musgo)] md:text-6xl">
           Política de privacidad
         </h1>
-        {/* TODO: fecha real al publicar — Paso 8 */}
         <p className="font-sans text-sm text-[var(--color-corteza)]">
           Última actualización: diciembre de 2026
         </p>

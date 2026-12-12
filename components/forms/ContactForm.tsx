@@ -127,6 +127,20 @@ export default function ContactForm({ servicio }: ContactFormProps) {
         value={turnstileToken ?? ""}
       />
 
+      {/* Honeypot: invisible para personas; un bot que rellena todo lo activa.
+          Sin id ni label, y con un nombre que el autocompletado no reconoce. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+      >
+        <input
+          type="text"
+          name="codigo_ref"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="relative">
           <input

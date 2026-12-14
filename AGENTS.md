@@ -152,6 +152,8 @@ INSTAGRAM_ACCESS_TOKEN=          # Reservado para el feed de Instagram (compromi
 
 Plantilla sin valores reales: `.env.example`.
 
+**Turnstile: claves de prueba vs. reales.** El widget real de Turnstile solo tiene registrado el hostname `puepubienestar.cl` (no se agregan `localhost` ni URLs de Preview). Por eso local (`.env.local`) y Preview usan las [claves de prueba oficiales de Cloudflare](https://developers.cloudflare.com/turnstile/troubleshooting/testing/): site key `1x00000000000000000000BB` (siempre pasa, invisible) y secret key `1x0000000000000000000000000000000AA` (siempre pasa). Son públicas y ya figuran en `.env.example`. Las claves reales solo existen en las variables de Production de Vercel.
+
 **Regla:** Ninguna variable de entorno privada (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_EMAIL`, `CONTACT_FROM_EMAIL`, `INSTAGRAM_ACCESS_TOKEN`) puede aparecer en código del lado cliente. Solo `NEXT_PUBLIC_*` van al cliente.
 
 ### Sección de Instagram
@@ -417,6 +419,7 @@ import Image from "next/image"
 ## 6. Checklist antes de deploy a producción (paso 8)
 
 - [ ] Variables de entorno reales configuradas en Vercel (cuenta `luis-valdes-vargas-projects`, plan Hobby; no placeholders)
+- [ ] Variables de Preview y `.env.local` con claves de prueba de Turnstile; claves reales solo en Production
 - [ ] `NEXT_PUBLIC_SITE_URL` definida en Production ANTES del build. Si falta, `canonical`, `og:url` y `og:image` pueden apuntar a `*.vercel.app` (el respaldo de `lib/site.ts` usa `VERCEL_PROJECT_PRODUCTION_URL`). La URL se fija en el build, así que cambiarla exige un nuevo despliegue
 - [ ] Dominio `puepubienestar.cl` verificado en Resend — sin esto, el formulario solo envía al correo de la cuenta de Resend, no al correo de Gloria. Verificar ANTES de probar el formulario en producción.
 - [ ] Dominio `puepubienestar.cl` configurado en Cloudflare y Vercel

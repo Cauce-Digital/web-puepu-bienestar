@@ -61,11 +61,11 @@ Cada pedido de aprobación se explica en una línea simple, para alguien que no 
 
 **Proyecto:** Sitio web estático/semi-estático para Gloria Jofré Cabello — terapeuta en Medicina Tradicional China y guía de bienestar en Valdivia, Chile.
 
-**Stack:** Next.js 16.3.5 + React 19.2 + TypeScript + Tailwind CSS v4
+**Stack:** Next.js 16.5.1 + React 19.2 + TypeScript + Tailwind CSS v4
 
-**Hosting:** Vercel, cuenta Cauce Digital, plan Hobby.
+**Hosting:** Vercel. Se publica en plan Hobby, en la cuenta personal `luis-valdes-vargas-projects`; después de publicar, el proyecto se transfiere a un equipo Pro de Cauce Digital. La transferencia no cambia la configuración del sitio.
 
-**Sin base de datos.** No hay BD propia en este proyecto. La lógica de servidor se limita al Server Action del formulario de contacto. La sección de Instagram es una grilla curada estática (ver «Sección de Instagram»); `lib/instagram.ts` queda dormido para una mejora futura.
+**Sin base de datos.** No hay BD propia en este proyecto. La lógica de servidor se limita al Server Action del formulario de contacto. La sección de Instagram es una grilla curada estática (ver «Sección de Instagram»); `lib/instagram.ts` queda dormido hasta activar el feed (compromiso pendiente de la propuesta; ver «Sección de Instagram»).
 
 **Sin autenticación.** El sitio es completamente público. No hay login, roles ni sesiones.
 
@@ -86,11 +86,14 @@ Input:
   - nombre: string (requerido, max 100 chars)
   - correo: string (requerido, formato email válido)
   - telefono: string (opcional, max 20 chars)
+  - telefonoPais: string (ISO del país: CL, AR, PE, BR, CO, MX, ES, US u OTRO; el cliente usa CL por defecto). Solo se usa si telefono trae contenido: validarTelefono (lib/telefono.ts) valida los dígitos según el país, rechaza un ISO desconocido y deja el teléfono con prefijo, p. ej. "+56 9 2222 2222"
   - mensaje: string (requerido, max 2000 chars)
   - servicio: string (requerido, campo oculto — tag de la página)
   - turnstileToken: string (requerido, del widget de Cloudflare)
 
-Pasos:
+Pasos (orden: honeypot → validación → Turnstile → Resend):
+  0. Honeypot: si el campo oculto `codigo_ref` trae contenido → console.warn("honeypot activado")
+     y retornar { success: true } sin validar ni enviar nada
   1. Validar que todos los campos requeridos estén presentes y no vacíos
   2. Sanitizar inputs: trim() en todos los campos de texto
   3. Validar formato de correo (regex básico o librería)
@@ -119,7 +122,12 @@ Cliente (components/forms/ContactForm.tsx):
   - El envío usa onSubmit + startTransition (no action directo del form).
   - Si success → marca "puepu-form-enviado" en sessionStorage y router.push("/gracias").
   - /gracias está protegida por GraciasGuard: sin la marca, router.replace("/").
+  - TurnstileWidget renderiza de forma explícita con "response-field": false: Turnstile no
+    inyecta su input oculto, y el input oculto de React (name="cf-turnstile-response")
+    es la única fuente del token (commit 5c00220).
 ```
+
+**Honeypot:** campo `codigo_ref` en `ContactForm.tsx`: input no controlado, fuera de pantalla, dentro de un contenedor `aria-hidden`, con `tabIndex={-1}` y `autoComplete="off"`. Una persona nunca lo rellena. Si trae contenido, la acción registra `console.warn("honeypot activado")` y responde `{ success: true }` en silencio, para que el bot no note el rechazo (el `console.warn` es intencional). Si Gloria reporta mensajes perdidos, buscar «honeypot activado» en los logs de Vercel.
 
 **Valores válidos para el campo `servicio`** (fuente: `lib/constants.ts`, `VALID_SERVICIOS`):
 
@@ -139,7 +147,7 @@ CONTACT_EMAIL=                   # Correo donde llegan los formularios (solo ser
 CONTACT_FROM_EMAIL=              # Remitente de las notificaciones (solo servidor)
 NEXT_PUBLIC_WHATSAPP_NUMBER=     # Número de WhatsApp para links y botones (cliente)
 NEXT_PUBLIC_SITE_URL=            # URL pública del sitio, https://puepubienestar.cl (solo Production en Vercel)
-INSTAGRAM_ACCESS_TOKEN=          # Reservado para mejora futura (feed vía API); v1.0 no lo usa. Solo servidor
+INSTAGRAM_ACCESS_TOKEN=          # Reservado para el feed de Instagram (compromiso pendiente); v1.0 no lo usa. Solo servidor
 ```
 
 Plantilla sin valores reales: `.env.example`.
@@ -150,15 +158,15 @@ Plantilla sin valores reales: `.env.example`.
 
 **Estado en v1.0:** la sección «Sígueme en Instagram» del inicio es una **grilla curada estática**. `components/sections/InstagramFeed.tsx` pasa `homeContent.galeria` (`lib/content/home.ts`) directo a `PhotoGallery`, sin llamadas a la API ni ISR. Cada elemento puede llevar un `href` opcional con el permalink de una publicación de IG (sin parámetros utm/fqnt/avpt); sin `href`, la imagen enlaza al perfil (`INSTAGRAM_URL`). `INSTAGRAM_ACCESS_TOKEN` no se usa en v1.0.
 
-**Mejora futura (dormida):** `lib/instagram.ts` se mantiene en el código para un feed en vivo vía API. Requiere acceso de la clienta a su cuenta de Instagram para generar el token. Para reactivarlo, `InstagramFeed.tsx` debe volver a llamar a `getInstagramFeed()` y `app/page.tsx` a exportar `revalidate = 43200`. La descripción siguiente documenta ese código dormido:
+**Compromiso pendiente (dormido):** el feed en vivo es un compromiso de la propuesta (2.1), a activar en la marcha blanca; no es una mejora opcional. `lib/instagram.ts` se mantiene en el código para ello. Requiere acceso de la clienta a su cuenta de Instagram para generar el token. Para reactivarlo, `InstagramFeed.tsx` debe volver a llamar a `getInstagramFeed()` y `app/page.tsx` a exportar `revalidate = 43200`. La descripción siguiente documenta ese código dormido:
 
 - `lib/instagram.ts` → `getInstagramFeed()`: llama a `graph.instagram.com/me/media` (Instagram API con inicio de sesión de Instagram) con `fetch` y `next: { revalidate: 43200, tags: ["instagram"] }`. Solo servidor. Nunca lanza error: ante cualquier fallo devuelve `null`. Timeout de 5 s.
 - Diseño previsto con el feed: `InstagramFeed.tsx` mostraría 6 publicaciones (pide 12); si hay menos de 6 válidas, completa con `homeContent.galeria`; si no hay ninguna o el resultado es `null`, muestra la galería estática completa. `app/page.tsx` exportaría `revalidate = 43200` (ISR cada 12 h).
 - Tipos de publicación: IMAGE → `media_url`; VIDEO → `thumbnail_url`; CAROUSEL_ALBUM → primer elemento de `children`. Las que no tienen imagen utilizable se descartan.
 - `alt`: `alt_text` de la publicación si existe; si no, "Publicación de Instagram de Puepu Bienestar: " + primeros ~80 caracteres del texto.
-- Los dominios permitidos (`**.cdninstagram.com`, `**.fbcdn.net`) están en `next.config.ts` (`images.remotePatterns`) y en `ALLOWED_IMAGE_HOSTS` de `lib/instagram.ts`; mantenerlos en sincronía.
+- Dominios de imagen: en v1.0 `images.remotePatterns` no tiene entradas (todas las imágenes son locales). Al reactivar el feed hay que volver a agregar `**.cdninstagram.com` y `**.fbcdn.net` a `remotePatterns` en `next.config.ts`; sin eso `<Image>` falla con las imágenes de Instagram. `ALLOWED_IMAGE_HOSTS` en `lib/instagram.ts` ya los contempla; mantenerlos en sincronía.
 
-**Renovación manual del token (aplica solo a la mejora futura; cada ~50 días, vence a los 60):**
+**Renovación manual del token (aplica solo una vez activado el feed; cada ~50 días, vence a los 60):**
 
 1. Renovar el token vigente (debe tener más de 24 h y no estar vencido):
    `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=<TOKEN_ACTUAL>`
@@ -169,6 +177,18 @@ Plantilla sin valores reales: `.env.example`.
 
 Si el token vence (una vez reactivado el feed), el sitio no se rompe: el inicio muestra la galería estática. No hay cron ni renovación automática.
 
+### Headers de seguridad
+
+`next.config.ts` define `headers()` para `/:path*`:
+
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- `X-Frame-Options: DENY`
+- `Content-Security-Policy: frame-ancestors 'none'` (solo esa directiva; no restringe scripts, iframes ni conexiones)
+
+HSTS no se define en el código: lo agrega Vercel. La CSP completa se posterga a la mantención; deberá permitir `challenges.cloudflare.com` (Turnstile) y los scripts inline de Next.
+
 ## 3. Estructura de archivos
 
 ```
@@ -176,7 +196,7 @@ puepu-bienestar/
 ├── AGENTS.md                          ← este documento
 ├── README.md
 ├── package.json
-├── next.config.ts
+├── next.config.ts                     ← headers de seguridad e images (sin remotePatterns en v1.0)
 ├── tsconfig.json
 ├── .env.local                         ← NUNCA commitear
 ├── .env.example                       ← versión sin valores reales
@@ -209,7 +229,7 @@ puepu-bienestar/
 │   ├── escapeHtml.ts                  ← escape del HTML del correo
 │   ├── telefono.ts                    ← validación de teléfono
 │   ├── formatWhatsAppLink.ts          ← link de WhatsApp (NEXT_PUBLIC_WHATSAPP_NUMBER)
-│   ├── instagram.ts                   ← feed de Instagram vía API, dormido en v1.0 (mejora futura)
+│   ├── instagram.ts                   ← feed de Instagram vía API, dormido en v1.0 (compromiso pendiente)
 │   └── content/
 │       ├── home.ts
 │       ├── servicios.ts
@@ -390,17 +410,24 @@ import Image from "next/image"
 - [ ] Todas las imágenes usan `<Image />` con `alt` descriptivo
 - [ ] No hay `console.log` sin eliminar en código de producción
 - [ ] El formulario maneja los 5 estados (inicial, enviando, éxito, error Turnstile, error Resend) + errores de validación por campo
+- [ ] Honeypot verificado: un envío con `codigo_ref` lleno lleva a `/gracias`, no envía correo y deja el log «honeypot activado»
+- [ ] Un solo input `cf-turnstile-response` en el DOM del formulario
 - [ ] `prefers-reduced-motion` respetado en animaciones
 
 ## 6. Checklist antes de deploy a producción (paso 8)
 
-- [ ] Variables de entorno reales configuradas en Vercel (cuenta Cauce Digital, plan Hobby; no placeholders)
+- [ ] Variables de entorno reales configuradas en Vercel (cuenta `luis-valdes-vargas-projects`, plan Hobby; no placeholders)
+- [ ] `NEXT_PUBLIC_SITE_URL` definida en Production ANTES del build. Si falta, `canonical`, `og:url` y `og:image` pueden apuntar a `*.vercel.app` (el respaldo de `lib/site.ts` usa `VERCEL_PROJECT_PRODUCTION_URL`). La URL se fija en el build, así que cambiarla exige un nuevo despliegue
 - [ ] Dominio `puepubienestar.cl` verificado en Resend — sin esto, el formulario solo envía al correo de la cuenta de Resend, no al correo de Gloria. Verificar ANTES de probar el formulario en producción.
 - [ ] Dominio `puepubienestar.cl` configurado en Cloudflare y Vercel
 - [ ] SSL activo y verificado
 - [ ] Envío del formulario probado end-to-end (Gloria recibe el correo)
 - [ ] `npm audit` sin vulnerabilidades críticas
 - [ ] Lighthouse Performance > 80 en mobile
+- [ ] Headers de seguridad verificados en DevTools (Network con «Disable cache», respuesta 200, no 304)
+- [ ] Regla del Firewall de Vercel creada: rate limit para método POST con el header `next-action` presente (el POST de la Server Action va al path de la página, no a una ruta propia)
+- [ ] Fecha visible de `/privacidad` (`app/privacidad/page.tsx`, hoy «diciembre de 2026») actualizada si la publicación se corre a enero
+- [ ] Tras la transferencia a Pro: dominio verificado en Production, despliegue desde GitHub funcionando y regla del Firewall vigente
 - [ ] Revisión conjunta con Gloria completada y aprobada
 
 ## 7. Lo que este agente NO hace
@@ -412,3 +439,21 @@ import Image from "next/image"
 - No hardcodea el correo de Gloria ni el número de WhatsApp en el código — siempre desde variables de entorno. El enlace de Instagram es un dato público y vive en `lib/constants.ts` (`INSTAGRAM_URL`), no en variables de entorno.
 - No commitea `.env.local` ni ningún archivo con secretos reales.
 - No crea archivos temporales fuera de `./scratch/`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

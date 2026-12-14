@@ -6,6 +6,7 @@ import Script from "next/script";
 type TurnstileRenderOptions = {
   sitekey: string;
   language?: string;
+  "response-field"?: boolean;
   callback?: (token: string) => void;
   "expired-callback"?: () => void;
   "error-callback"?: () => void;
@@ -79,6 +80,8 @@ export default function TurnstileWidget({
       widgetId = api.render(container as HTMLElement, {
         sitekey: siteKey as string,
         language: "es",
+        // El input oculto de React en ContactForm es la única fuente del token.
+        "response-field": false,
         callback: (token) => onVerifyRef.current(token),
         "expired-callback": () => onExpireRef.current(),
         "error-callback": () => onExpireRef.current(),

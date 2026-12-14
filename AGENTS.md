@@ -65,7 +65,7 @@ Cada pedido de aprobación se explica en una línea simple, para alguien que no 
 
 **Hosting:** Vercel. Se publica en plan Hobby, en la cuenta personal `luis-valdes-vargas-projects`; después de publicar, el proyecto se transfiere a un equipo Pro de Cauce Digital. La transferencia no cambia la configuración del sitio.
 
-**Sin base de datos.** No hay BD propia en este proyecto. La lógica de servidor se limita al Server Action del formulario de contacto. La sección de Instagram es una grilla curada estática (ver «Sección de Instagram»); `lib/instagram.ts` queda dormido hasta activar el feed (compromiso pendiente de la propuesta; ver «Sección de Instagram»).
+**Sin base de datos.** No hay BD propia en este proyecto. La lógica de servidor se limita al Server Action del formulario de contacto. La sección de Instagram es una grilla curada estática (ver «Sección de Instagram»); `lib/instagram.ts` queda dormido hasta activar el feed (compromiso pendiente de la propuesta).
 
 **Sin autenticación.** El sitio es completamente público. No hay login, roles ni sesiones.
 
@@ -85,7 +85,7 @@ Este sitio tiene exactamente un punto de lógica de servidor: el formulario de c
 Input:
   - nombre: string (requerido, max 100 chars)
   - correo: string (requerido, formato email válido)
-  - telefono: string (opcional, max 20 chars)
+  - telefono: string (opcional; solo dígitos, se ignoran los espacios; largo según telefonoPais: CL 9 con formato 9 XXXX XXXX, AR 10-11, PE 9, BR 10-11, CO 10, MX 10, ES 9, US 10, OTRO 8-15)
   - telefonoPais: string (ISO del país: CL, AR, PE, BR, CO, MX, ES, US u OTRO; el cliente usa CL por defecto). Solo se usa si telefono trae contenido: validarTelefono (lib/telefono.ts) valida los dígitos según el país, rechaza un ISO desconocido y deja el teléfono con prefijo, p. ej. "+56 9 2222 2222"
   - mensaje: string (requerido, max 2000 chars)
   - servicio: string (requerido, campo oculto — tag de la página)
